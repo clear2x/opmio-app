@@ -1,0 +1,12 @@
+# Build scratch & generated release artifacts (hosted in GitHub Releases & R2)
+/build/
+/dist/
+/out/
+/target/
+
+# Tool state & OS noise
+.DS_Store
+*.swp
+.mimosa/
+.v2c/
+.video_agent/
