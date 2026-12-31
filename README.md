@@ -9,10 +9,11 @@
 
 # opmio
 
-opmio 是一个桌面图表、思维导图与 Markdown 编辑器。这里提供 macOS 和 Windows 的安装包。
+opmio 是一个原生本地桌面图表、思维导图与 Markdown 编辑器。这里提供 macOS 和 Windows 的安装包。
 
-- 下载：https://github.com/clear2x/opmio-app/releases/latest
-- 主题、配色、模版与插件：https://github.com/clear2x/opmio-market
+- 官网：https://www.opmio.app/（[English](https://www.opmio.app/en/)）
+- 下载：https://www.opmio.app/download/ · [GitHub Releases](https://github.com/clear2x/opmio-app/releases/latest)
+- 主题、配色、模版与插件：https://www.opmio.app/market/ · https://github.com/clear2x/opmio-market
 
 ## 下载
 
@@ -20,9 +21,9 @@ opmio 是一个桌面图表、思维导图与 Markdown 编辑器。这里提供 
 
 | 平台 | 文件 | 说明 |
 | --- | --- | --- |
-| macOS Apple Silicon | `opmio-2.6.2-macos-arm64.dmg` / `.zip` | M1、M2、M3、M4 等 Apple 芯片 |
+| macOS Apple Silicon | `opmio-2.6.2-macos-arm64.dmg` / `.zip` | Apple Silicon（M 系列芯片） |
 | macOS Intel | `opmio-2.6.2-macos-x86_64.dmg` / `.zip` | Intel 芯片的 Mac |
-| Windows x86_64 | `opmio-2.6.2-windows-x86_64.zip` | 64 位 Windows 便携包 |
+| Windows x86_64 | `opmio-2.6.2-windows-x86_64-setup.exe` / `.zip` | 64 位 Windows 安装程序（亦提供便携 `.zip`） |
 
 每个 Release 页面都附带 `SHA256SUMS`，用于校验下载文件。
 
@@ -63,11 +64,18 @@ opmio 不安装后台服务或系统组件；卸载不会删除你保存的文�
 
 ## Windows 安装
 
-1. 解压整个 zip 到任意目录，例如 `C:\Users\<你>\Apps\opmio`。
-2. 保持 `opmio.exe` 与 `INSTALL.txt` 在一起。
-3. 双击 `opmio.exe` 运行；没有安装程序，也不写注册表。卸载就是删除目录和可选的 `%APPDATA%\opmio`。
+### 使用安装程序（推荐）
 
-Windows 包没有 Authenticode 签名。首次运行时如果出现“Windows 已保护你的电脑”，点“更多信息”→“仍要运行”。
+1. 下载 `opmio-2.6.2-windows-x86_64-setup.exe`。
+2. 双击运行安装向导（默认安装到当前用户的 `%LOCALAPPDATA%\Programs\opmio`，无需管理员权限），自动创建开始菜单与桌面快捷方式，并关联 `.opmio` / `.omind` 文件。
+3. 卸载：在 Windows「设置 → 应用 → 已安装的应用」中找到 `opmio` 卸载即可（不会删除你保存的文档）。
+
+### 使用便携包（可选）
+
+1. 解压 `opmio-2.6.2-windows-x86_64.zip` 到任意目录，例如 `C:\Users\<你>\Apps\opmio`。
+2. 直接双击 `opmio.exe` 运行（纯 GUI 程序，不弹出命令行窗口）。
+
+Windows 安装包没有 Authenticode 签名。首次运行时如果出现“Windows 已保护你的电脑”，点“更多信息”→“仍要运行”。
 
 ## 校验下载
 
@@ -106,17 +114,16 @@ Get-FileHash .\<下载的文件> -Algorithm SHA256
 ## 已知限制
 
 - macOS 与 Windows 安装包均未使用商业代码签名，首次启动需要按上面的步骤放行。
-- Intel Mac 与 Windows 版本尚未在对应实机运行验证；如果在你的机器上遇到问题，请附上系统版本和错误信息反馈。
-- Windows 版为便携包，从资源管理器启动时可能出现一个控制台窗口；后续版本会改为 GUI 子系统。
+- Intel Mac 尚未在对应实机运行验证；如果在你的机器上遇到问题，请附上系统版本和错误信息反馈。
 - Linux 目前不提供安装包。
 
 ## English
 
-opmio is a desktop editor for diagrams, mind maps and Markdown. Download the latest build for macOS or Windows from the [releases page](https://github.com/clear2x/opmio-app/releases/latest).
+[opmio](https://www.opmio.app/en/) is a native local-first desktop editor for architecture diagrams, organic mind maps, and Markdown + LaTeX (built with Rust + GPUI, offline-ready). Visit the [official website](https://www.opmio.app/en/), browse the [free MIT Open Market](https://www.opmio.app/market/?lang=en), or download the latest build for macOS or Windows from the [download page](https://www.opmio.app/download/?lang=en) or [GitHub Releases](https://github.com/clear2x/opmio-app/releases/latest).
 
 - **macOS Apple Silicon**: `opmio-2.6.2-macos-arm64.dmg` or `.zip`
 - **macOS Intel**: `opmio-2.6.2-macos-x86_64.dmg` or `.zip`
-- **Windows x86_64**: `opmio-2.6.2-windows-x86_64.zip`
+- **Windows x86_64**: `opmio-2.6.2-windows-x86_64-setup.exe` (installer) or `.zip` (portable)
 
 The macOS builds are not notarized. On first launch, right-click the app and choose Open, or remove the quarantine flag:
 
